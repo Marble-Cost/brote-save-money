@@ -1,0 +1,245 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Florecer — Design system
+ * Semi-realista cálido. Paleta tierra/salvia/terracota/miel.
+ * Tipografía: Fraunces (serif cálida) + Nunito Sans (humanista).
+ * Nunca colores planos saturados. Sombras multicapa. Texturas de papel.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Florecer semantic tokens */
+  --color-cream: var(--cream);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-terracotta: var(--terracotta);
+  --color-honey: var(--honey);
+  --color-earth: var(--earth);
+  --color-earth-soft: var(--earth-soft);
+  --color-paper: var(--paper);
+
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Base — warm cream paper */
+  --background: oklch(0.965 0.018 85);
+  --foreground: oklch(0.32 0.032 55);
+  --card: oklch(0.98 0.014 85);
+  --card-foreground: oklch(0.32 0.032 55);
+  --popover: oklch(0.98 0.014 85);
+  --popover-foreground: oklch(0.32 0.032 55);
+
+  /* Primary — sage green (calm, growth) */
+  --primary: oklch(0.58 0.055 145);
+  --primary-foreground: oklch(0.98 0.014 85);
+
+  --secondary: oklch(0.92 0.022 85);
+  --secondary-foreground: oklch(0.32 0.032 55);
+  --muted: oklch(0.92 0.022 85);
+  --muted-foreground: oklch(0.52 0.028 60);
+  --accent: oklch(0.88 0.04 75);
+  --accent-foreground: oklch(0.32 0.032 55);
+
+  --destructive: oklch(0.62 0.14 35);
+  --destructive-foreground: oklch(0.98 0.014 85);
+
+  --border: oklch(0.88 0.024 75);
+  --input: oklch(0.88 0.024 75);
+  --ring: oklch(0.58 0.055 145);
+
+  /* Florecer palette (raw values) */
+  --cream: oklch(0.965 0.018 85);            /* #F7F3EB */
+  --paper: oklch(0.98 0.014 85);             /* lighter cream cards */
+  --sage: oklch(0.72 0.048 145);             /* #8FAE8B */
+  --sage-deep: oklch(0.58 0.055 145);        /* #6B8F71 */
+  --terracotta: oklch(0.66 0.13 40);         /* #C97B5D */
+  --honey: oklch(0.82 0.14 82);              /* #E8B84B */
+  --earth: oklch(0.42 0.05 55);              /* #7A5C48 */
+  --earth-soft: oklch(0.55 0.045 60);
+}
+
+/* Modo oscuro — noche cálida en el jardín (mismos tonos, menos luz) */
+.dark {
+  --background: oklch(0.22 0.018 60);
+  --foreground: oklch(0.92 0.018 80);
+  --card: oklch(0.26 0.02 60);
+  --card-foreground: oklch(0.92 0.018 80);
+  --popover: oklch(0.26 0.02 60);
+  --popover-foreground: oklch(0.92 0.018 80);
+
+  --primary: oklch(0.68 0.06 145);
+  --primary-foreground: oklch(0.2 0.018 60);
+
+  --secondary: oklch(0.3 0.02 60);
+  --secondary-foreground: oklch(0.92 0.018 80);
+  --muted: oklch(0.3 0.02 60);
+  --muted-foreground: oklch(0.72 0.02 70);
+  --accent: oklch(0.34 0.03 70);
+  --accent-foreground: oklch(0.92 0.018 80);
+
+  --destructive: oklch(0.62 0.14 35);
+  --destructive-foreground: oklch(0.96 0.014 85);
+
+  --border: oklch(0.34 0.022 65);
+  --input: oklch(0.34 0.022 65);
+  --ring: oklch(0.68 0.06 145);
+
+  --cream: oklch(0.28 0.02 60);
+  --paper: oklch(0.26 0.02 60);
+  --sage: oklch(0.66 0.055 145);
+  --sage-deep: oklch(0.74 0.06 145);
+  --terracotta: oklch(0.72 0.12 40);
+  --honey: oklch(0.84 0.13 82);
+  --earth: oklch(0.93 0.018 80);
+  --earth-soft: oklch(0.76 0.022 70);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    /* subtle warm paper grain */
+    background-image:
+      radial-gradient(
+        ellipse at 20% 15%,
+        color-mix(in oklch, var(--sage) 14%, transparent) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 85% 80%,
+        color-mix(in oklch, var(--honey) 18%, transparent) 0%,
+        transparent 55%
+      );
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ===== Florecer utilities ===== */
+
+@utility shadow-soft {
+  box-shadow:
+    0 1px 2px oklch(0.35 0.04 55 / 0.05),
+    0 4px 12px oklch(0.35 0.04 55 / 0.06),
+    0 12px 32px oklch(0.35 0.04 55 / 0.05);
+}
+
+@utility shadow-lifted {
+  box-shadow:
+    0 2px 4px oklch(0.35 0.04 55 / 0.06),
+    0 8px 20px oklch(0.35 0.04 55 / 0.09),
+    0 24px 48px oklch(0.35 0.04 55 / 0.08);
+}
+
+@utility shadow-plant {
+  /* soft ground shadow under illustrated pot */
+  box-shadow: 0 40px 40px -20px oklch(0.35 0.04 55 / 0.22);
+}
+
+@utility text-balance-tight {
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+/* Textured card surface — like a hand-made paper card */
+@utility card-paper {
+  background-color: var(--paper);
+  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px oklch(0.35 0.04 55 / 0.04),
+    0 6px 20px oklch(0.35 0.04 55 / 0.06);
+  background-image:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in oklch, var(--honey) 8%, transparent) 0%,
+      transparent 60%
+    );
+}
+
+/* Idle sway — sinusoidal, subtle, natural */
+@utility sway-slow {
+  animation: sway-slow 4.2s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+@utility sway-medium {
+  animation: sway-slow 3.4s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+@keyframes sway-slow {
+  0%, 100% { transform: rotate(-1.6deg) translateY(0); }
+  50%      { transform: rotate(1.6deg) translateY(-2px); }
+}
+
+/* Ambient dust / pollen motes floating up */
+@keyframes float-up {
+  0%   { transform: translate(0, 0) scale(0.8); opacity: 0; }
+  15%  { opacity: 0.9; }
+  100% { transform: translate(var(--tx, 8px), -140px) scale(1); opacity: 0; }
+}
+@utility mote {
+  animation: float-up 6s ease-out infinite;
+}
+
+/* Soft breathing pulse — for the XP vine glow */
+@keyframes breathe {
+  0%, 100% { opacity: 0.72; }
+  50%      { opacity: 1; }
+}
+@utility breathe {
+  animation: breathe 3.4s ease-in-out infinite;
+}
